@@ -1,0 +1,29 @@
+[package]
+name = "classic-mode-vise"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "Classic Mode (Free combat & Steal any car) ported from fxceless/bbc-mods as a standalone VISE ASI plugin"
+
+[lib]
+name = "classic_mode_vise"
+crate-type = ["cdylib"]
+
+[dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
